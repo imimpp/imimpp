@@ -1,31 +1,16 @@
-## Hi there 👋
-
-<!--
-**imimpp/imimpp** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
-
 # 你好，我是 imimpp 👋
 
-软件工程背景，专注 LLM 应用开发（RAG / Agent / MCP），
-正在寻找 AI 应用开发方向的机会，随时到岗，地点不限。
+软件工程背景，专注 LLM 应用开发（RAG / Agent / MCP），正在寻找 AI 应用开发方向的机会，随时到岗，地点不限。
 
 ## 在做什么
-- kb-qa-rag — 企业知识库问答系统（开发中，含评测闭环）
-- （项目二占位）
+
+**[kb-qa-rag](https://github.com/imimpp/kb-qa-rag)** — 面向公共服务文档的知识库问答系统（RAG）。从底层手写、不依赖框架，每一步的实验数据都记录在仓库里，可逐条复现。
+
+- **LLM 工具调用底座**：原生 Function Calling 完整回路；表达式安全执行用 ast 语法树 + 默认拒绝白名单（不裸 eval 模型输出）；超时/限流分类重试、失败原因统一回填；流式输出与 token 成本埋点。
+- **文档解析链路**：43 份医保经办服务指南 docx → 结构化 block；合并单元格按对象身份去重、模板占位符精确隔离（不用通用正则，避免误伤合法脱敏数据）。
+- **向量检索 + 离线评测**：切块 → embedding → L2 归一化落盘 → top-5 点积检索；20 条互联网真实提问评测集 + Recall@5 离线评测闭环，问题向量冻结保证可复现。
+- **进行中**：三种切块策略对照实验（固定窗 / 递归分隔符 / 固定窗 + 大表按行拆），共用同一套标注与评测脚本判优劣。
 
 ## 技能栈
-Python · FastAPI · LangGraph · RAG 全链路 · MCP · MySQL/Redis · Docker
 
-## 联系
-[GitHub 主页](https://github.com/imimpp)
+Python · FastAPI · LangGraph · RAG 全链路 · MCP · MySQL/Redis · Docker
